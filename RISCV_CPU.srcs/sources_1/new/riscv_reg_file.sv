@@ -30,4 +30,12 @@ module riscv_reg_file #(
     input logic [bitwidth-1:0] wr_data,
     output logic [bitwidth-1:0] rd_data_1, rd_data_2
     );
+
+    typedef struct{
+        logic x0;
+        logic [bitwidth-1:0] x_other [1:bitwidth-1];
+    } registers;
+
+    registers reg_file = '0;
+
 endmodule
