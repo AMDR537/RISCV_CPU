@@ -45,8 +45,14 @@ module riscv_pc_gen #(
             pc_next = {bitwidth{1'b0}};
         end else begin
             casez (branch_opcode)
-                : 
-                default: 
+                5'b00000: pc_next = pc_4; // no branch 
+                5'b01011: pc_next = pc; // ebreak
+                5'b00111: pc_next = pc_i; // jal
+                5'b00011: pc_next = alu_data; // jalr
+                5'b00?01: pc_next = (branch_opcode[2] ^ (alu_data == {bitwidth{1'b0}})) ? pc_i : pc_4; // beq/bne
+                5'b1??01: pc_next = (branch_opcode[2] ^ alu_data[0]) ? pc_i : pc_4; // blt/bge
+
+                default: pc_next = pc_4; // default to no branch
             endcase
         end
     end
