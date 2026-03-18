@@ -1,0 +1,4 @@
+{
+    "verilog.formatting.veribleVerilogFormatter.arguments": "--column_limit 256 --wrap_end_else_clauses --named_parameter_alignment align --named_port_alignment align --module_net_variable_alignment align --port_declarations_alignment align --assignment_statement_alignment align --indentation_spaces 4 --case_items_alignment align",
+    "verilog.formatting.veribleVerilogFormatter.path": "D:\\Applications\\Tools\\verible\\verible-verilog-format.exe"
+}
