@@ -32,5 +32,48 @@ module riscv_cpu #(
     output logic [3:0] data_bram_wr_byte_mask,
     output logic data_bram_rd_en, data_bram_wr_en
     );
-    
+
+riscv_inst_decode inst_decoder (
+    .inst(inst),
+    .funt3(funt3),
+    .funt7(funt7),
+    .alu_opcode(alu_opcode),
+    .alu_src_b_is_imm(alu_src_b_is_imm),
+    .reg_wr_src(reg_wr_src),
+    .reg_wr_en(reg_wr_en),
+    .mem_wr_en(mem_wr_en),
+    .mem_rd_en(mem_rd_en),
+    .branch_opcode(branch_opcode),
+    .pc_gen_src(pc_gen_src),
+    .opr_is_32b(opr_is_32b),
+    .mem_byte_mask(mem_byte_mask),
+    .ld_unsigned(ld_unsigned),
+    .ebreak(ebreak), 
+    .ecall(ecall)
+);
+
+riscv_reg_file #(
+    .bitwidth(bitwidth)
+) reg_file (
+    .clk(clk),
+    .rst_n(rst_n),
+    .wr_en(reg_wr_en),
+    .rd_idx_1(inst[19:15]),
+    .rd_idx_2(inst[24:20]),
+    .wr_idx(inst[11:7]),
+    .wr_data(reg_wr_data),
+    .rd_data_1(reg_rd_data_1),
+    .rd_data_2(reg_rd_data_2)
+);
+
+riscv_alu_decode alu_decoder (
+    .alu_opcode(alu_opcode),
+    .funt3(funt3),
+    .funt7(funt7),
+    .alu_ctrl(alu_ctrl)
+);
+
+
+
+
 endmodule
