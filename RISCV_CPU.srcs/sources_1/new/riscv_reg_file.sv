@@ -31,11 +31,27 @@ module riscv_reg_file #(
     output logic [bitwidth-1:0] rd_data_1, rd_data_2
     );
 
-    typedef struct{
-        logic x0;
-        logic [bitwidth-1:0] x_other [1:bitwidth-1];
-    } registers;
+    
 
-    registers reg_file = '0;
+    logic [bitwidth-1:0] reg_file [1:bitwidth-1]; // 31 registers, x0 is hardwired to 0
+
+    always_ff @( posedge clk ) begin : rw_ctrl
+        if (!rst_n) begin
+            rd_data_1 <= {bitwidth{1'b0}};
+            rd_data_2 <= {bitwidth{1'b0}};
+        end else begin
+            if (wr_en & (wr_idx != 0)) begin
+                reg_file[wr_idx] <= wr_data;
+            end
+            else begin
+                rd_data_1 <= (rd_idx_1 == 0) ? {bitwidth{1'b0}} : reg_file[rd_idx_1];
+                rd_data_2 <= (rd_idx_2 == 0) ? {bitwidth{1'b0}} : reg_file[rd_idx_2];
+            end
+        end
+    end
+
+
+
+
 
 endmodule

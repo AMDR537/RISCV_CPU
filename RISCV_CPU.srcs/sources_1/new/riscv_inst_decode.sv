@@ -37,4 +37,17 @@ module riscv_inst_decode(
     output logic ld_unsigned,
     output logic ebreak, ecall
     );
+
+    logic [6:0] inst_opcode;
+    assign inst_opcode = inst[6:0];
+    assign funt3 = inst[14:12];
+    assign funt7 = inst[31:25];
+    always_comb begin : alu_ctrl
+        casez (inst_opcode)
+            : 
+            default: 
+        endcase
+    end
+    
+
 endmodule

@@ -49,8 +49,6 @@ module riscv_alu #(
 
     always_comb begin
         alu_op = alu_ctl_t'(ctl_in);
-        dout = {bitwidth{1'b0}};
-
         unique case (alu_op)
             ALU_ADD:  dout = din_a + din_b;
             ALU_SUB:  dout = din_a - din_b;
