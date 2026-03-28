@@ -20,26 +20,15 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
+import alu_types::*;
 module riscv_alu_decode(
     input logic [1:0] alu_opcode,
     input logic [2:0] funt3,
     input logic [6:0] funt7,
-    output logic [3:0] alu_ctrl
+    output alu_ctl_t alu_ctrl
     );
 
-    typedef enum logic [3:0] {
-        ALU_AND = 4'b0000,
-        ALU_OR  = 4'b0001,
-        ALU_ADD  = 4'b0010,
-        ALU_SUB   = 4'b0110,
-        ALU_SLT  = 4'b0111,
-        ALU_SLTU  = 4'b0101,
-        ALU_XOR = 4'b1100,
-        ALU_SLL  = 4'b0011,
-        ALU_SRL  = 4'b1011,
-        ALU_SRA  = 4'b1111,
-        ALU_PASS = 4'b1010
-    } alu_ctl_t;
+
 
     always_comb begin : decode_alu_cmd
         case (alu_opcode)
@@ -52,7 +41,7 @@ module riscv_alu_decode(
 
     function automatic alu_ctl_t decode_alu_cmd_func(
         input logic [2:0] funct3,
-        input logic [2:0] funct7
+        input logic [6:0] funct7
     );
         logic [3:0] alu_cmd;
         case (funct3)

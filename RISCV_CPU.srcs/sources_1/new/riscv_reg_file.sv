@@ -28,14 +28,14 @@ module riscv_reg_file #(
     input logic wr_en,
     input logic [4:0] rd_idx_1, rd_idx_2, wr_idx,
     input logic [bitwidth-1:0] wr_data,
-    output logic [bitwidth-1:0] rd_data_1, rd_data_2
+    output logic [bitwidth-1:0] rd_data_1 = {bitwidth{1'b0}}, rd_data_2 = {bitwidth{1'b0}}
     );
 
     
 
-    logic [bitwidth-1:0] reg_file [1:bitwidth-1]; // 31 registers, x0 is hardwired to 0
+    logic [bitwidth-1:0] reg_file [1:bitwidth-1] = '{default: {bitwidth{1'b0}}}; // 31 registers, x0 is hardwired to 0
 
-    always_ff @( posedge clk ) begin : rw_ctrl
+    always_ff @( posedge clk or negedge rst_n) begin : rw_ctrl
         if (!rst_n) begin
             rd_data_1 <= {bitwidth{1'b0}};
             rd_data_2 <= {bitwidth{1'b0}};
@@ -43,10 +43,8 @@ module riscv_reg_file #(
             if (wr_en & (wr_idx != 0)) begin
                 reg_file[wr_idx] <= wr_data;
             end
-            else begin
-                rd_data_1 <= (rd_idx_1 == 0) ? {bitwidth{1'b0}} : reg_file[rd_idx_1];
-                rd_data_2 <= (rd_idx_2 == 0) ? {bitwidth{1'b0}} : reg_file[rd_idx_2];
-            end
+            rd_data_1 <= (rd_idx_1 == 0) ? {bitwidth{1'b0}} : reg_file[rd_idx_1];
+            rd_data_2 <= (rd_idx_2 == 0) ? {bitwidth{1'b0}} : reg_file[rd_idx_2];
         end
     end
 

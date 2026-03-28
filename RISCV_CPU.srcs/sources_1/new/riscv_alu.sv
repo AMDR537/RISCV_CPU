@@ -19,17 +19,7 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
-
-module riscv_alu #(
-    parameter bitwidth = 32
-)(
-    input logic [3:0] ctl_in,
-    input logic [bitwidth-1:0] din_a, din_b,
-    output logic [bitwidth-1:0] dout,
-    output logic zero_flag
-    );
-
-    // Give each ALU control code a semantic name to improve readability.
+package alu_types;
     typedef enum logic [3:0] {
         ALU_AND = 4'b0000,
         ALU_OR  = 4'b0001,
@@ -43,12 +33,23 @@ module riscv_alu #(
         ALU_SRA  = 4'b1111,
         ALU_PASS = 4'b1010
     } alu_ctl_t;
+    
+endpackage
 
+import alu_types::*;
+module riscv_alu #(
+    parameter bitwidth = 32
+)(
+    input alu_ctl_t ctl_in,
+    input logic [bitwidth-1:0] din_a, din_b,
+    output logic [bitwidth-1:0] dout,
+    output logic zero_flag
+    );
 
     alu_ctl_t alu_op;
+    assign alu_op = ctl_in;
 
     always_comb begin
-        alu_op = alu_ctl_t'(ctl_in);
         unique case (alu_op)
             ALU_ADD:  dout = din_a + din_b;
             ALU_SUB:  dout = din_a - din_b;

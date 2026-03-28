@@ -31,7 +31,7 @@ module riscv_pc_gen #(
     input logic [bitwidth-1:0] alu_data,
     input alu_zero_flag,
     output logic [bitwidth-1:0] pc_next,
-    output logic pc_gen_data
+    output logic [bitwidth-1:0] pc_gen_data
     );
 
     logic [bitwidth-1:0] pc_4;
@@ -49,7 +49,7 @@ module riscv_pc_gen #(
                 5'b01011: pc_next = pc; // ebreak
                 5'b00111: pc_next = pc_i; // jal
                 5'b00011: pc_next = alu_data; // jalr
-                5'b00?01: pc_next = (branch_opcode[2] ^ (alu_data == {bitwidth{1'b0}})) ? pc_i : pc_4; // beq/bne
+                5'b00?01: pc_next = (alu_zero_flag ^ branch_opcode[2]) ? pc_i : pc_4; // beq/bne
                 5'b1??01: pc_next = (branch_opcode[2] ^ alu_data[0]) ? pc_i : pc_4; // blt/bge
 
                 default: pc_next = pc_4; // default to no branch
